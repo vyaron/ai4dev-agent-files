@@ -15,7 +15,6 @@ orchestrator, frontend, backend, QA, and security-review agent work from.
 ## Current project focus
 
 - Product: TBD — describe it in `.doc/product-definition.md`
-- Scope: frontend-first, mock-data-driven user journeys; a backend only for tasks marked `stack:full`
 - Delivery model: Orchestrator -> Frontend/Backend (when needed) -> QA -> Security review (optional)
 
 ## Quick start
@@ -38,8 +37,7 @@ orchestrator, frontend, backend, QA, and security-review agent work from.
    with `{ "disableAllHooks": true }` — it is gitignored; delete the line to turn them on.
 3. **Fill in `.doc/` with the AI** — have Claude interview you, then fill in
    `.doc/product-definition.md` (vision, scope, acceptance criteria provable by a test),
-   `.doc/glossary.md` (one singular term per concept), and `.doc/architecture.md`
-   (keep its Frontend Constraints section).
+   `.doc/glossary.md` (one singular term per concept), and `.doc/architecture.md`.
 4. **Plan the Setup task** — ask: *"Use the orchestrator agent to write a plan for the
    Setup task in .plan/000-backlog.md."* Answer the plan's Open Questions inside the file.
 5. **Approve the plan** — change its `Status:` from `draft` to `active` yourself.
