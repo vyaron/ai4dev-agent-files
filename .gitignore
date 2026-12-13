@@ -1,0 +1,16 @@
+# Secrets — only the placeholder template is committed
+.env
+.env.*
+.envrc
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Dev loop output — generated, never source of truth
+.orchestrate/*
+!.orchestrate/README.md
+
+# Personal, machine-local Claude Code config
+.claude/settings.local.json
+CLAUDE.local.md
