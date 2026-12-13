@@ -24,20 +24,36 @@ orchestrator, frontend, backend, QA, and security-review agent work from.
 - **Node.js 20 or later** — the guardrail hooks and their tests run on it.
 - **Claude Code** — the primary runtime. Cursor and Copilot read the same rules through
   `.cursor/rules/index.mdc` and `.github/copilot-instructions.md`.
-- **Linear API key** and **Figma token** — configure the `linear` and `figma` MCP servers
-  in your user-level Claude Code config (this repo does not ship a `.mcp.json`).
+- **Linear API key** and **Figma token** (optional) — configure the `linear` and `figma`
+  MCP servers in your user-level Claude Code config (this repo does not ship a `.mcp.json`).
   For anything else that needs them, copy `.env.example` to `.env` and fill it in.
   `.env` is gitignored, and the hooks block agents from reading it.
 
 ### First run
-1. `npm test` — runs the hook tests in `tests/hooks/`; all must pass before you rely on
-   the guardrails.
-2. Fill in `.doc/product-definition.md` (vision, scope, acceptance criteria).
-3. Run the **Setup** task from `.plan/000-backlog.md`. It scaffolds `frontend/` once
-   (Next.js 16, Tailwind CSS v4, Vitest, Playwright). Agents never scaffold after that.
-4. Add your product's tasks to `.plan/000-backlog.md`.
+1. **Create your project** — copy this template into a new folder, run `git init`, and
+   open it in Claude Code.
+2. **Choose whether the guardrail hooks are on.** They are on by default; run `npm test`
+   to check the hook tests in `tests/hooks/` pass before you rely on them. To start
+   without them (as in the course's first session), create `.claude/settings.local.json`
+   with `{ "disableAllHooks": true }` — it is gitignored; delete the line to turn them on.
+3. **Fill in `.doc/` with the AI** — have Claude interview you, then fill in
+   `.doc/product-definition.md` (vision, scope, acceptance criteria provable by a test),
+   `.doc/glossary.md` (one singular term per concept), and `.doc/architecture.md`
+   (keep its Frontend Constraints section).
+4. **Plan the Setup task** — ask: *"Use the orchestrator agent to write a plan for the
+   Setup task in .plan/000-backlog.md."* Answer the plan's Open Questions inside the file.
+5. **Approve the plan** — change its `Status:` from `draft` to `active` yourself.
+   That edit is the approval; agents never set it.
+6. **Run the plan** — ask: *"Execute plan 001 with the frontend agent, then run the qa
+   agent against the plan's Validation section."* Setup scaffolds `frontend/` once
+   (Next.js 16, Tailwind CSS v4, Vitest, Playwright); agents never scaffold after that.
+   Read `.orchestrate/qa-report.md`, move the task to `## DONE`, set the plan to `done`,
+   and approve the commit.
+7. **Add features** — add your product's tasks to `.plan/000-backlog.md` and repeat
+   steps 4–6 for each one.
 
-The dev loop driver that runs the agents end to end is not part of this template yet.
+There is no dev loop driver yet: you run the loop from the main Claude Code session,
+one step at a time, as above.
 
 ## Repository map
 
@@ -62,7 +78,8 @@ The dev loop driver that runs the agents end to end is not part of this template
 
 1. Add or prioritize tasks in .plan/000-backlog.md.
 2. Create or update an implementation plan in .plan/NNN-YYYY-MM-DD-topic.md.
-3. Execute the dev loop in your local environment.
+3. Approve the plan (`Status: active`), then run the frontend (and backend, for
+   `stack:full`) and QA agents from Claude Code.
 4. Review generated artifacts in .orchestrate/:
    - PLAN.md mirror
    - api-contract.yaml
