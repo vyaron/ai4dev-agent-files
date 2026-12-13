@@ -45,8 +45,8 @@ orchestrator, frontend, backend, QA, and security-review agent work from.
 5. **Approve the plan** — change its `Status:` from `draft` to `active` yourself.
    That edit is the approval; agents never set it.
 6. **Run the plan** — ask: *"Execute plan 001 with the frontend agent, then run the qa
-   agent against the plan's Validation section."* Setup scaffolds `frontend/` once
-   (Next.js 16, Tailwind CSS v4, Vitest, Playwright); agents never scaffold after that.
+   agent against the plan's Validation section."* Setup scaffolds `frontend/` once; 
+   agents never scaffold after that.
    Read `.orchestrate/qa-report.md`, move the task to `## DONE`, set the plan to `done`,
    and approve the commit.
 7. **Add features** — add your product's tasks to `.plan/000-backlog.md` and repeat

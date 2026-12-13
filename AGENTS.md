@@ -27,7 +27,7 @@
 - `.plan/` — `000-backlog.md` is the task queue; `NNN-YYYY-MM-DD-*.md` are the plans.
 - `.orchestrate/` — everything the dev loop generates (plan mirror, tickets, agent
   reports, QA report, API contract, cost traces). Never create a `docs/` directory.
-- `frontend/` — the Next.js app, created once by the backlog's Setup task. `backend/` does
+- `frontend/` — the app, created once by the backlog's Setup task. `backend/` does
   not exist yet and is only created by a task explicitly marked `stack:full`.
 - `tests/hooks/` — tests for the guardrail hooks (`npm test`, Node's built-in runner).
 

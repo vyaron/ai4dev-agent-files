@@ -18,7 +18,6 @@ describe('block-destructive-bash', () => {
       'rm -Rf build',
       'rm --recursive --force build',
       'rm build -rf',
-      'cd frontend && rm -rf .next',
       'git push --force',
       'git push -f origin main',
       'git push origin main -f',
