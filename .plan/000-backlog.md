@@ -7,7 +7,7 @@ Format:
 
 
 Current queue:
-- [ ] Setup — scaffold
+- [ ] Setup — scaffold | stack:full
 
 
 

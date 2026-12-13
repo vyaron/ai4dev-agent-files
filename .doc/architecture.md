@@ -7,10 +7,7 @@
 - This document should describe the primary runtime components and how they interact.
 
 ## Frontend Constraints
-Keep this section when filling in the rest of the document.
-- Browser-only storage (`localStorage`, `sessionStorage`) is read only in client
-  components, after mount (inside `useEffect`), never during render. The server render
-  has no storage, so reading it during render causes a hydration mismatch.
+
 
 ## Recommended Sections
 
