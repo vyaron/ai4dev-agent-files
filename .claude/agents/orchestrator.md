@@ -18,12 +18,12 @@ Guardrails source of truth: follow `AGENTS.md`. Hook logic lives in `.claude/hoo
 wired into the runtime by `.claude/settings.json`.
 
 ## Who drives the loop
-The dev loop driver runs the process. It picks the task, creates the git branch, calls you
-for the plan, runs the human approval gate in the terminal, calls you again for tickets,
-launches the frontend / backend / qa agents (and, optionally, the security-reviewer), moves
-the Linear tickets itself, and finally calls you to update the docs.
+The human drives the loop from the main Claude Code session. They pick the task, call you
+for the plan, approve it by changing its `Status:` to `active` themselves, then launch the
+frontend / backend / qa agents (and, optionally, the security-reviewer), and finally call
+you to update the docs. Tickets (Job B) are optional and only created when asked.
 
-**Do not** launch sub-agents, poll for `STATUS: DONE`, or run your own approval gate.
+**Do not** launch sub-agents, poll for `STATUS: DONE`, or mark a plan `active` yourself.
 You are called for one job at a time and you answer that job only.
 
 ## Repository map
@@ -53,7 +53,7 @@ an optional Figma URL, the existing plans, and `.doc/product-definition.md`.
 4. Write the plan file, and print the same content to stdout.
 
 Plan rules:
-- `Status:` starts as `draft`. The terminal approval gate flips it to `active`.
+- `Status:` starts as `draft`. The human flips it to `active` to approve it.
 - Repository-relative paths only.
 - Respect the task's scope: for a frontend-only task, do not plan server work,
   a database, or a `backend/` tree — the product is frontend-only with a mock
@@ -89,6 +89,6 @@ Implementing agents never edit `.doc/`; this job is the only place docs follow t
 
 ## Rules
 - Never write application code
-- Never skip or simulate the human approval gate — the terminal owns it
+- Never skip or simulate the human approval — only the human sets a plan to `active`
 - Never invent scope the plan and product definition do not support
 - Keep printed output clean — the loop parses it

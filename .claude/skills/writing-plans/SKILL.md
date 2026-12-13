@@ -27,8 +27,9 @@ Owner:
 Last updated: YYYY-MM-DD
 ```
 
-New plans start as `Status: draft`. Only the human approval gate flips a plan to
-`active`.
+New plans start as `Status: draft`. Only the human flips a plan to `active` — that
+edit is the approval. Never set `active` yourself, and never execute a plan that is
+still `draft`.
 
 ## Required sections
 Every plan must contain all nine, in this order:
