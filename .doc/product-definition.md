@@ -19,5 +19,5 @@
 
 ## Acceptance Criteria
 Each criterion must be provable by a test. 
-- AC01 — Quality gates: `npx tsc --noEmit` is clean and the unit and e2e suites pass.
+- AC01 — Quality gates: `npm run typecheck` is clean and the unit and e2e suites pass.
 

@@ -12,11 +12,11 @@ description: Change or bootstrap the database schema. Use when adding or alterin
 ## Source of truth
 `schema.sql` is a standalone bootstrap script for a full local setup. It creates
 every table and index needed for a baseline, and contains idempotent seed inserts
-for orgs.
+for the baseline data.
 
-## Core tables
+## Core table shape
+Every table starts from these columns; add domain columns after them.
 
-### `org`
 | Column | Type |
 |---|---|
 | `id` | `text PRIMARY KEY` |
@@ -30,7 +30,8 @@ for orgs.
 - A schema change updates **both** the migration artifact and the bootstrap script —
   never one without the other.
 - Prefer additive, reversible changes where practical.
-- Name columns and tables per the naming rule: singular, `org` not `organization`.
+- Name columns and tables per the naming rule: singular, using the canonical term
+  from `.doc/glossary.md`.
 
 ## Tests
 Migration-sensitive queries are a required coverage area — see the

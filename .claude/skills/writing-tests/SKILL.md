@@ -16,7 +16,7 @@ Applies to unit, integration, and end-to-end tests.
 ## Must be covered
 - Domain logic and state transitions.
 - API request validation and error responses.
-- Auth and org boundary enforcement.
+- Auth and access boundary enforcement.
 - Persistence-critical paths and migration-sensitive queries.
 - User-facing failure flows for key features.
 
@@ -48,6 +48,7 @@ Applies to unit, integration, and end-to-end tests.
 | Unit | `frontend/tests/unit/` | `cd frontend && npm test` (Vitest + RTL, jsdom) |
 | E2E | `frontend/tests/e2e/` | `cd frontend && npm run test:e2e` (Playwright, chromium) |
 | Backend | `backend/` | `cd backend && npx vitest run` — only when `backend/` exists |
+| Guardrail hooks | `tests/hooks/` | `npm test` at the repo root (`node:test`, no dependencies) |
 
 Vitest runs with `globals: false`, so import explicitly:
 `import { describe, expect, it } from "vitest"`.

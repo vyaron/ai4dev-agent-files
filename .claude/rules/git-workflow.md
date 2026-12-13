@@ -16,7 +16,7 @@
   - `docs/<topic>` — documentation only
 
 ## Commits
-- Imperative subject, concise and action-oriented: `add org validation rule`.
+- Imperative subject, concise and action-oriented: `add input validation rule`.
 - One intent per commit. Do not bundle unrelated changes.
 
 ## Merges
