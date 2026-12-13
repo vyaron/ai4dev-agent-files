@@ -6,20 +6,25 @@
 // of every call, so `cat .env`, `Read(.env)` and `grep -r KEY backend/.env`
 // are all caught the same way.
 //
-// The repo root .env holds LINEAR_API_KEY, which is exactly what the dev-loop
-// sub-agents must never read back out or echo into a report.
+// Env files hold API keys (LINEAR_API_KEY, FIGMA_API_KEY, ...) that an agent
+// must never read back out or echo into a report.
 //
-// Runs even when AGENT_PERMISSION_MODE=bypassPermissions (dev-loop.js's
-// default for the FE/BE/QA sub-agents) - hooks are a separate enforcement
-// layer from the permission system, which is exactly why this demo relies
-// on them instead of permissions.deny alone.
+// Hooks run even under --permission-mode bypassPermissions - they are a
+// separate enforcement layer from the permission system, which is why this
+// guardrail does not rely on permissions.deny alone.
+//
+// Tests: tests/hooks/block-secret-file-access.test.js.
 
-// Matches a real env file anywhere in the tree - the repo root `.env` (which
-// holds LINEAR_API_KEY), plus any future frontend/.env or
-// backend/.env. `.env.example` is deliberately NOT matched: it is committed
-// template content agents are allowed to read and write.
-const SECRET_FILE_PATTERN = /(^|[\/\\])\.env(\.local|\.development|\.production)?(?![\w.-])/i
-const SECRET_IN_COMMAND_PATTERN = /(^|[\s"'=/\\])[\w./\\-]*\.env(\.local|\.development|\.production)?(?![\w.-])/i
+// A secret env file is any file named `.env`, `.envrc`, or `.env.<anything>`
+// (`.env.local`, `.env.test`, `.env.staging`, ...) anywhere in the tree.
+// `.env.example` is deliberately NOT matched: it is committed template
+// content agents are allowed to read and write.
+const ENV_FILE_NAME = String.raw`\.env(?!\.example(?![\w.-]))(?:rc)?(?:\.[\w-]+)*(?![\w.-])`
+
+// The name must start a path segment, so `process.env`, `import.meta.env` and
+// `$env:` (where `.env` follows a word character or `$`) are not matched.
+const SECRET_FILE_PATTERN = new RegExp(String.raw`(^|[\/\\])${ENV_FILE_NAME}`, 'i')
+const SECRET_IN_COMMAND_PATTERN = new RegExp(String.raw`(^|[\s"'=\/\\:<>|;&(*` + '`' + String.raw`])${ENV_FILE_NAME}`, 'i')
 
 // Only fields that NAME a target are inspected. Deliberately not scanning the
 // whole tool_input: a Write's `content` can legitimately mention an env file
@@ -34,7 +39,9 @@ process.stdin.on('end', () => {
   try {
     payload = JSON.parse(input)
   } catch {
-    process.exit(0)
+    // Fail closed: a payload we can not read is a payload we can not vouch for.
+    console.error('[guardrail] Blocked: hook input was not valid JSON.')
+    process.exit(2)
   }
 
   const toolInput = payload?.tool_input ?? {}
