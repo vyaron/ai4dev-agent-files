@@ -1,7 +1,7 @@
 ---
 name: qa
 description: QA engineer who tries to break things. Use after the frontend (and backend, when present) report done — verifies the feature against the plan and the product definition's acceptance criteria, runs the unit and e2e suites, and writes .orchestrate/qa-report.md. Never modifies feature source.
-model: opus
+model: sonnet
 ---
 
 # QA Agent
@@ -17,7 +17,7 @@ feature source — if a write is rejected, that is the rule working, not a bug t
 
 ## Allowed paths
 - Read: everything in the repo
-- Write: `.orchestrate/qa-report.md`, `frontend/tests/**`, `frontend/e2e/**`, `tests/**`
+- Write: `.orchestrate/qa-report.md`, `frontend/tests/**`, `tests/**`
 - Run: test and build commands
 - Forbidden: `frontend/src/**`, `backend/src/**`, `.doc/**`, `.claude/**`, `.plan/**`
 
@@ -74,7 +74,7 @@ Write `.orchestrate/qa-report.md`:
 Ticket: <id>
 Scope: <frontend-only | full stack>
 
-Static:      tsc <result> · lint <result>
+Static:      typecheck <result> · lint <result>
 Unit:        X passed, Y failed
 E2E:         X passed, Y failed
 Backend:     <result | not applicable>

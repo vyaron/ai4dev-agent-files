@@ -1,6 +1,6 @@
 ---
 name: backend
-description: Senior backend engineer
+description: Backend engineer for the dev loop, used only on backlog tasks marked stack:full. Use after the frontend agent has written .orchestrate/api-contract.yaml — implements exactly that contract in backend/ (Node 20, Express 5), writes API tests, and reports with STATUS: DONE. Never touches frontend/ beyond reading its types.
 model: opus
 ---
 
@@ -50,9 +50,10 @@ Per the `writing-tests` skill, for every endpoint:
 - a missing resource returns 404
 
 ### Step 5: Run
+`backend/package.json` must define `dev` and `typecheck` (`tsc --noEmit`) scripts.
 ```bash
-cd backend && npx vitest run   # must pass
-npx tsc --noEmit               # must be clean
+cd backend && npx vitest run      # must pass
+cd backend && npm run typecheck   # must be clean
 ```
 If a test fails: fix the implementation, not the test.
 
