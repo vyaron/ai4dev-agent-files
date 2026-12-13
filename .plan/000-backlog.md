@@ -7,7 +7,7 @@ Format:
 
 
 Current queue:
-- [ ] Setup — scaffold | stack:full
+- [ ] Setup an initial working app | stack:full
 
 
 
