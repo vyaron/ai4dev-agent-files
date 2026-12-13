@@ -1,0 +1,12 @@
+{
+  "name": "ai4dev-agent-files",
+  "private": true,
+  "type": "module",
+  "description": "Template for a multi-agent dev loop: agent definitions, rules, skills and guardrail hooks.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/hooks/*.test.js"
+  }
+}
