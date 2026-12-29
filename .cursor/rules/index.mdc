@@ -12,8 +12,18 @@ Also read these rule files — they apply to every task:
 
 - [.claude/rules/code-style.md](../../.claude/rules/code-style.md)
 - [.claude/rules/naming.md](../../.claude/rules/naming.md)
-- [.claude/rules/ui-and-styling.md](../../.claude/rules/ui-and-styling.md)
 - [.claude/rules/git-workflow.md](../../.claude/rules/git-workflow.md)
+- [.claude/rules/scope.md](../../.claude/rules/scope.md)
+- [.claude/rules/verification.md](../../.claude/rules/verification.md)
+- [.claude/rules/dependencies.md](../../.claude/rules/dependencies.md)
+- [.claude/rules/no-guessing.md](../../.claude/rules/no-guessing.md)
+- [.claude/rules/config-and-env.md](../../.claude/rules/config-and-env.md)
+- [.claude/rules/comments.md](../../.claude/rules/comments.md)
+
+Read these too when working on the files they cover:
+
+- [.claude/rules/ui-and-styling.md](../../.claude/rules/ui-and-styling.md) — `frontend/**`
+- [.claude/rules/typescript.md](../../.claude/rules/typescript.md) — `*.ts`, `*.tsx`
 
 This file exists only so Cursor auto-discovers the shared rules; do not duplicate
 rule content here. When a convention changes, edit `AGENTS.md` (or the relevant

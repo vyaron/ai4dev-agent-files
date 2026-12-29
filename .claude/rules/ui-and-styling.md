@@ -1,3 +1,8 @@
+---
+paths:
+  - "frontend/**"
+---
+
 # UI and Styling
 
 ## Libraries
@@ -15,3 +20,9 @@ and do not use inline styles.
 - Declare tokens in `:root` in `globals.css` and expose them to utilities via
   `@theme inline`.
 - Use nested CSS only where it improves scoping and readability.
+
+## Accessibility
+- Use semantic elements (`button`, `nav`, `main`, `label`) before `div` + handlers.
+- Every form input has a visible `label`; icon-only buttons have an `aria-label`.
+- Everything clickable is reachable and usable with the keyboard.
+- Text meets WCAG AA contrast against its background.

@@ -34,8 +34,8 @@ write outside your allowed paths — do not try to work around it.
 ### Step 1: Read inputs
 - The approved plan in `.plan/` (the loop tells you which file) — this is your scope
 - `.doc/product-definition.md` for acceptance criteria
-- The always-on rules in `.claude/rules/` (imported via `AGENTS.md`), and the
-  `writing-tests` skill
+- The always-on rules in `.claude/rules/` (imported via `AGENTS.md`), the
+  path-scoped `ui-and-styling.md` and `typescript.md`, and the `writing-tests` skill
 - The Ticket description
 - The Figma frame, if the task has one — use your Figma tool
 

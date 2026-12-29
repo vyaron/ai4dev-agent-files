@@ -17,7 +17,8 @@
 
 ## Repository Layout
 - `.doc/` — hand-written product and architecture docs.
-- `.claude/rules/` — always-on constraints, imported below. Short by design.
+- `.claude/rules/` — constraints, short by design. Always-on rules are imported below;
+  path-scoped rules load only when working on matching files.
 - `.claude/skills/` — procedural know-how, loaded on demand by task.
 - `.claude/agents/` — sub-agent definitions used by the dev loop.
 - `.claude/hooks/` — guardrail hook implementations, wired by `.claude/settings.json`.
@@ -30,8 +31,22 @@
 ## Rules — always in context
 @.claude/rules/code-style.md
 @.claude/rules/naming.md
-@.claude/rules/ui-and-styling.md
 @.claude/rules/git-workflow.md
+@.claude/rules/scope.md
+@.claude/rules/verification.md
+@.claude/rules/dependencies.md
+@.claude/rules/no-guessing.md
+@.claude/rules/config-and-env.md
+@.claude/rules/comments.md
+
+## Rules — scoped by path
+Not imported here: each file's `paths:` frontmatter makes Claude Code load it only
+when working on matching files. Agents without path scoping read them by hand.
+
+| Rule | Applies to |
+|---|---|
+| `.claude/rules/ui-and-styling.md` | `frontend/**` |
+| `.claude/rules/typescript.md` | `**/*.{ts,tsx}` |
 
 ## Skills — load when the task calls for it
 | Skill | Use it when |
